@@ -1,6 +1,6 @@
 import { geolocation, next } from '@vercel/functions'
 
-export default function middleware(request: Request) {
+export default function middleware(request) {
   const { country = 'unknown', city = 'unknown' } = geolocation(request)
   return next({
     headers: {
@@ -12,6 +12,5 @@ export default function middleware(request: Request) {
 }
 
 export const config = {
-  // skip built assets and the favicon
   matcher: ['/((?!assets/|favicon.svg).*)'],
 }
